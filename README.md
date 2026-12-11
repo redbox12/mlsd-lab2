@@ -2,6 +2,10 @@
 
 Выполнил: Королев Иван
 
+Репозиторий: https://github.com/redbox12/mlsd-lab2
+
+![CI](https://github.com/redbox12/mlsd-lab2/actions/workflows/ci.yml/badge.svg)
+
 ## Задача
 
 Нужно считать, сколько раз товар посмотрели за последние 10 минут, и получать одинаковый ответ
@@ -193,6 +197,9 @@ Happy path: `test_three_views_in_window`. Boundary: `test_window_borders` (со�
 Property-тест генерирует случайные события, повторы и любой порядок прихода и проверяет, что
 streaming всегда равен batch и что после `flush()` state пустой (300 случайных примеров).
 
+**CI.** В `.github/workflows/ci.yml` на каждый push запускаются `black --check src tests` и `pytest -q`.
+CI проходит, результаты на вкладке [Actions](https://github.com/redbox12/mlsd-lab2/actions).
+
 ## Эксперимент
 
 **Baseline.** `state_mode = list`: для каждого товара хранится список времён событий.
@@ -223,7 +230,10 @@ streaming всегда равен batch и что после `flush()` state п�
 | overload | 1 000 000 событий за то же время, в 10 раз больше нагрузка |
 
 **Результаты** (ноутбук: Windows 11, Intel Core Ice Lake, 8 потоков, Python 3.13.2;
-медиана по 3 повторам, все числа в `reports/metrics.json`):
+медиана по 3 повторам, все числа в `reports/metrics.json`).
+Версия кода в `metrics.json` - хеш исходников `a705e3d12ad6`. Это тот же код, что в коммите
+[`5aac33f`](https://github.com/redbox12/mlsd-lab2/commit/5aac33f): замеры сделаны до создания
+репозитория, после них менялся только README.
 
 | Сценарий | Вариант | p50, мкс | p99, мкс | p99.9, мкс | max, мкс | событий/с | peak state | расхождений с batch |
 |---|---|---|---|---|---|---|---|---|
