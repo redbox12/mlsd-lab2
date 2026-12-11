@@ -1,0 +1,544 @@
+{
+  "experiment_id": "lab-002-state-v1",
+  "code_version": "1.0.0+a705e3d12ad6",
+  "data_version": "generate.py seed=42",
+  "seed": 42,
+  "config": {
+    "window_seconds": 600,
+    "allowed_lateness": 60,
+    "step_seconds": 60,
+    "state_mode": "list",
+    "max_state_entries": 5000000
+  },
+  "benchmark_config": {
+    "experiment_id": "lab-002-state-v1",
+    "seed": 42,
+    "start": "2026-01-01T00:00:00Z",
+    "span_minutes": 120,
+    "n_items": 1000,
+    "warmup_runs": 1,
+    "repeats": 3,
+    "scenarios": {
+      "normal": {
+        "n_events": 100000,
+        "late_share": 0.02,
+        "dup_share": 0.03,
+        "invalid_share": 0.01,
+        "align_to_step": false
+      },
+      "boundary": {
+        "n_events": 100000,
+        "late_share": 0.02,
+        "dup_share": 0.03,
+        "invalid_share": 0.01,
+        "align_to_step": true
+      },
+      "missing_data": {
+        "n_events": 100000,
+        "late_share": 0.02,
+        "dup_share": 0.03,
+        "invalid_share": 0.1,
+        "align_to_step": false
+      },
+      "overload": {
+        "n_events": 1000000,
+        "late_share": 0.02,
+        "dup_share": 0.03,
+        "invalid_share": 0.01,
+        "align_to_step": false
+      }
+    },
+    "decision_rule": {
+      "candidate": "buckets",
+      "baseline": "list",
+      "min_p99_improvement": 0.2,
+      "max_throughput_drop": 0.05,
+      "max_differences_vs_batch": 0
+    }
+  },
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "cpu_count": 8
+  },
+  "primary_metric": {
+    "name": "stream_latency_p99_per_event_buckets",
+    "value": 0.0034,
+    "unit": "ms"
+  },
+  "guardrails": [
+    {
+      "name": "differences_vs_batch_normal",
+      "value": 0,
+      "threshold": 0,
+      "unit": "окон"
+    },
+    {
+      "name": "differences_vs_batch_boundary",
+      "value": 0,
+      "threshold": 0,
+      "unit": "окон"
+    },
+    {
+      "name": "differences_vs_batch_missing_data",
+      "value": 0,
+      "threshold": 0,
+      "unit": "окон"
+    },
+    {
+      "name": "differences_vs_batch_overload",
+      "value": 0,
+      "threshold": 0,
+      "unit": "окон"
+    }
+  ],
+  "latency_ms": {
+    "p50": 0.0014,
+    "p95": 0.002,
+    "p99": 0.0034
+  },
+  "decision": "reject",
+  "decision_checks": [
+    {
+      "scenario": "normal",
+      "p99_improvement": -0.1724,
+      "throughput_drop": 0.0604,
+      "differences_vs_batch": 0
+    },
+    {
+      "scenario": "boundary",
+      "p99_improvement": -0.4419,
+      "throughput_drop": -0.0195,
+      "differences_vs_batch": 0
+    },
+    {
+      "scenario": "missing_data",
+      "p99_improvement": -0.5385,
+      "throughput_drop": 0.1756,
+      "differences_vs_batch": 0
+    },
+    {
+      "scenario": "overload",
+      "p99_improvement": -0.5625,
+      "throughput_drop": -0.1649,
+      "differences_vs_batch": 0
+    }
+  ],
+  "units": {
+    "latency_us": "микросекунды на одно событие",
+    "throughput_eps": "событий в секунду",
+    "batch_sec": "секунды",
+    "peak_state_entries": "записей в state"
+  },
+  "scenarios": {
+    "normal": {
+      "data_version": "dac5fca64b10",
+      "lines": 102994,
+      "valid_events": 101985,
+      "invalid_events": 1009,
+      "batch_sec": 0.35,
+      "windows": 101928,
+      "modes": {
+        "list": {
+          "latency_us": {
+            "p50": 1.1,
+            "p95": 2.1,
+            "p99": 2.9,
+            "p999": 1511.3,
+            "max": 4582.6
+          },
+          "throughput_eps": 269388,
+          "stream_total_sec": 0.379,
+          "runs": [
+            {
+              "p50_us": 1.1,
+              "p95_us": 1.7,
+              "p99_us": 2.5,
+              "p999_us": 1492.6,
+              "max_us": 4582.6,
+              "total_sec": 0.3382747,
+              "throughput_eps": 301485.7451650981
+            },
+            {
+              "p50_us": 1.1,
+              "p95_us": 2.1,
+              "p99_us": 3.5,
+              "p999_us": 1511.3,
+              "max_us": 4530.5,
+              "total_sec": 0.3785802,
+              "throughput_eps": 269388.09795123996
+            },
+            {
+              "p50_us": 1.1,
+              "p95_us": 2.1,
+              "p99_us": 2.9,
+              "p999_us": 1514.7,
+              "max_us": 26126.7,
+              "total_sec": 0.3946289,
+              "throughput_eps": 258432.66927485543
+            }
+          ],
+          "peak_state_entries": 7201,
+          "late_dropped": 2057,
+          "duplicates": 2323,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 9592
+        },
+        "buckets": {
+          "latency_us": {
+            "p50": 1.4,
+            "p95": 2.0,
+            "p99": 3.4,
+            "p999": 1727.2,
+            "max": 4612.1
+          },
+          "throughput_eps": 253108,
+          "stream_total_sec": 0.403,
+          "runs": [
+            {
+              "p50_us": 1.4,
+              "p95_us": 2.0,
+              "p99_us": 3.5,
+              "p999_us": 1721.4,
+              "max_us": 5475.3,
+              "total_sec": 0.4029301,
+              "throughput_eps": 253108.41756423755
+            },
+            {
+              "p50_us": 1.4,
+              "p95_us": 2.1,
+              "p99_us": 3.4,
+              "p999_us": 1755.3,
+              "max_us": 4612.1,
+              "total_sec": 0.4080123,
+              "throughput_eps": 249955.69986493053
+            },
+            {
+              "p50_us": 1.4,
+              "p95_us": 1.8,
+              "p99_us": 2.5,
+              "p999_us": 1727.2,
+              "max_us": 3385.0,
+              "total_sec": 0.3720148,
+              "throughput_eps": 274142.3190690263
+            }
+          ],
+          "peak_state_entries": 2855,
+          "late_dropped": 2057,
+          "duplicates": 2323,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 9592
+        }
+      }
+    },
+    "boundary": {
+      "data_version": "b35109067906",
+      "lines": 102994,
+      "valid_events": 101985,
+      "invalid_events": 1009,
+      "batch_sec": 0.342,
+      "windows": 102039,
+      "modes": {
+        "list": {
+          "latency_us": {
+            "p50": 1.2,
+            "p95": 3.1,
+            "p99": 4.3,
+            "p999": 1606.5,
+            "max": 6018.4
+          },
+          "throughput_eps": 200497,
+          "stream_total_sec": 0.509,
+          "runs": [
+            {
+              "p50_us": 1.1,
+              "p95_us": 2.0,
+              "p99_us": 2.8,
+              "p999_us": 1542.0,
+              "max_us": 3942.1,
+              "total_sec": 0.3540421,
+              "throughput_eps": 288058.96247932094
+            },
+            {
+              "p50_us": 1.2,
+              "p95_us": 3.1,
+              "p99_us": 6.0,
+              "p999_us": 1606.5,
+              "max_us": 6018.4,
+              "total_sec": 0.5086615,
+              "throughput_eps": 200496.79403689882
+            },
+            {
+              "p50_us": 1.2,
+              "p95_us": 3.3,
+              "p99_us": 4.3,
+              "p999_us": 1615.2,
+              "max_us": 37204.1,
+              "total_sec": 0.517363,
+              "throughput_eps": 197124.64942409875
+            }
+          ],
+          "peak_state_entries": 7281,
+          "late_dropped": 1750,
+          "duplicates": 2333,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 8429
+        },
+        "buckets": {
+          "latency_us": {
+            "p50": 1.5,
+            "p95": 2.9,
+            "p99": 6.2,
+            "p999": 1873.5,
+            "max": 6439.9
+          },
+          "throughput_eps": 204409,
+          "stream_total_sec": 0.499,
+          "runs": [
+            {
+              "p50_us": 1.5,
+              "p95_us": 2.8,
+              "p99_us": 4.7,
+              "p999_us": 1876.6,
+              "max_us": 5681.0,
+              "total_sec": 0.4989262,
+              "throughput_eps": 204408.9887442271
+            },
+            {
+              "p50_us": 1.4,
+              "p95_us": 2.9,
+              "p99_us": 6.2,
+              "p999_us": 1829.0,
+              "max_us": 7155.7,
+              "total_sec": 0.4893598,
+              "throughput_eps": 208404.94049572523
+            },
+            {
+              "p50_us": 1.5,
+              "p95_us": 3.4,
+              "p99_us": 6.5,
+              "p999_us": 1873.5,
+              "max_us": 6439.9,
+              "total_sec": 0.5026945,
+              "throughput_eps": 202876.69747729483
+            }
+          ],
+          "peak_state_entries": 2864,
+          "late_dropped": 1750,
+          "duplicates": 2333,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 8429
+        }
+      }
+    },
+    "missing_data": {
+      "data_version": "9c8ee97431d4",
+      "lines": 102979,
+      "valid_events": 92630,
+      "invalid_events": 10349,
+      "batch_sec": 0.335,
+      "windows": 98293,
+      "modes": {
+        "list": {
+          "latency_us": {
+            "p50": 1.3,
+            "p95": 3.1,
+            "p99": 5.2,
+            "p999": 1693.5,
+            "max": 5355.8
+          },
+          "throughput_eps": 181768,
+          "stream_total_sec": 0.51,
+          "runs": [
+            {
+              "p50_us": 1.2,
+              "p95_us": 2.4,
+              "p99_us": 5.2,
+              "p999_us": 1661.7,
+              "max_us": 5355.8,
+              "total_sec": 0.4222265,
+              "throughput_eps": 219384.61939267194
+            },
+            {
+              "p50_us": 1.3,
+              "p95_us": 3.1,
+              "p99_us": 6.2,
+              "p999_us": 1693.5,
+              "max_us": 32278.8,
+              "total_sec": 0.509607,
+              "throughput_eps": 181767.51889200893
+            },
+            {
+              "p50_us": 1.7,
+              "p95_us": 3.2,
+              "p99_us": 4.5,
+              "p999_us": 1887.5,
+              "max_us": 4822.1,
+              "total_sec": 0.5432581,
+              "throughput_eps": 170508.27221904285
+            }
+          ],
+          "peak_state_entries": 6654,
+          "late_dropped": 1819,
+          "duplicates": 2119,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 8789
+        },
+        "buckets": {
+          "latency_us": {
+            "p50": 1.7,
+            "p95": 4.9,
+            "p99": 8.0,
+            "p999": 2064.3,
+            "max": 7731.2
+          },
+          "throughput_eps": 149853,
+          "stream_total_sec": 0.618,
+          "runs": [
+            {
+              "p50_us": 1.7,
+              "p95_us": 4.9,
+              "p99_us": 8.9,
+              "p999_us": 2146.8,
+              "max_us": 7731.2,
+              "total_sec": 0.6265457,
+              "throughput_eps": 147842.36808264744
+            },
+            {
+              "p50_us": 1.7,
+              "p95_us": 4.9,
+              "p99_us": 8.0,
+              "p999_us": 2064.3,
+              "max_us": 10234.8,
+              "total_sec": 0.6181386,
+              "throughput_eps": 149853.12355513795
+            },
+            {
+              "p50_us": 1.5,
+              "p95_us": 2.1,
+              "p99_us": 3.5,
+              "p999_us": 1753.0,
+              "max_us": 3651.0,
+              "total_sec": 0.3759121,
+              "throughput_eps": 246413.98880216942
+            }
+          ],
+          "peak_state_entries": 2650,
+          "late_dropped": 1819,
+          "duplicates": 2119,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 8789
+        }
+      }
+    },
+    "overload": {
+      "data_version": "c3ce11d24000",
+      "lines": 1030015,
+      "valid_events": 1019672,
+      "invalid_events": 10343,
+      "batch_sec": 3.104,
+      "windows": 128510,
+      "modes": {
+        "list": {
+          "latency_us": {
+            "p50": 1.1,
+            "p95": 2.0,
+            "p99": 3.2,
+            "p999": 25.7,
+            "max": 41676.9
+          },
+          "throughput_eps": 348911,
+          "stream_total_sec": 2.922,
+          "runs": [
+            {
+              "p50_us": 1.1,
+              "p95_us": 1.8,
+              "p99_us": 2.8,
+              "p999_us": 20.0,
+              "max_us": 87551.1,
+              "total_sec": 2.7796488,
+              "throughput_eps": 366834.83179601684
+            },
+            {
+              "p50_us": 1.1,
+              "p95_us": 2.0,
+              "p99_us": 3.8,
+              "p999_us": 25.7,
+              "max_us": 41676.9,
+              "total_sec": 2.9377148,
+              "throughput_eps": 347097.0020643256
+            },
+            {
+              "p50_us": 1.1,
+              "p95_us": 2.0,
+              "p99_us": 3.2,
+              "p999_us": 26.0,
+              "max_us": 31619.6,
+              "total_sec": 2.9224396,
+              "throughput_eps": 348911.23156146664
+            }
+          ],
+          "peak_state_entries": 71203,
+          "late_dropped": 20500,
+          "duplicates": 23391,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 47996
+        },
+        "buckets": {
+          "latency_us": {
+            "p50": 1.6,
+            "p95": 2.9,
+            "p99": 5.0,
+            "p999": 32.0,
+            "max": 12367.7
+          },
+          "throughput_eps": 406450,
+          "stream_total_sec": 2.509,
+          "runs": [
+            {
+              "p50_us": 1.6,
+              "p95_us": 3.5,
+              "p99_us": 6.7,
+              "p999_us": 35.7,
+              "max_us": 64941.4,
+              "total_sec": 2.7938356,
+              "throughput_eps": 364972.0835399191
+            },
+            {
+              "p50_us": 1.6,
+              "p95_us": 2.9,
+              "p99_us": 5.0,
+              "p999_us": 30.1,
+              "max_us": 12367.7,
+              "total_sec": 2.5087251,
+              "throughput_eps": 406450.2722916911
+            },
+            {
+              "p50_us": 1.5,
+              "p95_us": 2.3,
+              "p99_us": 3.6,
+              "p999_us": 32.0,
+              "max_us": 9500.4,
+              "total_sec": 2.2304489,
+              "throughput_eps": 457159.99142594123
+            }
+          ],
+          "peak_state_entries": 9030,
+          "late_dropped": 20500,
+          "duplicates": 23391,
+          "state_entries_after_flush": 0,
+          "differences_vs_batch": 0,
+          "differences_vs_batch_without_policy": 47996
+        }
+      }
+    }
+  }
+}

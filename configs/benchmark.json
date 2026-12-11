@@ -1,0 +1,22 @@
+{
+  "experiment_id": "lab-002-state-v1",
+  "seed": 42,
+  "start": "2026-01-01T00:00:00Z",
+  "span_minutes": 120,
+  "n_items": 1000,
+  "warmup_runs": 1,
+  "repeats": 3,
+  "scenarios": {
+    "normal": {"n_events": 100000, "late_share": 0.02, "dup_share": 0.03, "invalid_share": 0.01, "align_to_step": false},
+    "boundary": {"n_events": 100000, "late_share": 0.02, "dup_share": 0.03, "invalid_share": 0.01, "align_to_step": true},
+    "missing_data": {"n_events": 100000, "late_share": 0.02, "dup_share": 0.03, "invalid_share": 0.10, "align_to_step": false},
+    "overload": {"n_events": 1000000, "late_share": 0.02, "dup_share": 0.03, "invalid_share": 0.01, "align_to_step": false}
+  },
+  "decision_rule": {
+    "candidate": "buckets",
+    "baseline": "list",
+    "min_p99_improvement": 0.2,
+    "max_throughput_drop": 0.05,
+    "max_differences_vs_batch": 0
+  }
+}

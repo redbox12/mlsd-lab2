@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/generated/
+*.tmp
+reports/bench_data/
+.hypothesis/

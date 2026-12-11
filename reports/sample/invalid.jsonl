@@ -1,0 +1,2 @@
+{"line": 9, "raw": "{\"event_id\": \"e7\", \"item_id\": 42, \"event_type\": \"view\", \"event_time\"", "reason": "invalid_json"}
+{"line": 10, "raw": "{\"event_id\": \"e8\", \"item_id\": 42, \"event_type\": \"view\"}", "reason": "event_time_missing"}

@@ -1,0 +1,12 @@
+{"event_id": "e1", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:01:00Z"}
+{"event_id": "e3", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:03:30Z"}
+{"event_id": "e2", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:03:00Z"}
+{"event_id": "e2", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:03:00Z"}
+{"event_id": "c1", "item_id": 42, "event_type": "click", "event_time": "2026-01-01T12:04:00Z"}
+{"event_id": "e4", "item_id": 7, "event_type": "view", "event_time": "2026-01-01T12:04:10Z"}
+{"event_id": "e5", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:20:00Z"}
+{"event_id": "e6", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:10:00Z"}
+{"event_id": "e7", "item_id": 42, "event_type": "view", "event_time"
+{"event_id": "e8", "item_id": 42, "event_type": "view"}
+{"event_id": "e9", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:21:00Z"}
+{"event_id": "e5", "item_id": 42, "event_type": "view", "event_time": "2026-01-01T12:20:00Z"}

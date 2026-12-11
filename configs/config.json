@@ -1,0 +1,7 @@
+{
+  "window_seconds": 600,
+  "allowed_lateness": 60,
+  "step_seconds": 60,
+  "state_mode": "list",
+  "max_state_entries": 5000000
+}

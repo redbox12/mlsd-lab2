@@ -1,0 +1,89 @@
+{
+  "input": "data/sample_events.jsonl",
+  "config": {
+    "window_seconds": 600,
+    "allowed_lateness": 60,
+    "step_seconds": 60,
+    "state_mode": "list",
+    "max_state_entries": 5000000
+  },
+  "valid_events": 10,
+  "invalid_events": 2,
+  "stream_metrics": {
+    "processed": 10,
+    "accepted_views": 6,
+    "ignored_type": 1,
+    "duplicates": 2,
+    "late_dropped": 1,
+    "emitted": 34,
+    "evicted_entries": 6,
+    "evicted_ids": 6,
+    "budget_exceeded": 0,
+    "peak_state_entries": 5,
+    "invalid": 2,
+    "state_entries_after_flush": 0,
+    "seen_ids_after_flush": 0
+  },
+  "stream_vs_batch_policy": {
+    "expected_windows": 34,
+    "actual_windows": 34,
+    "matched": 34,
+    "mismatched": 0,
+    "only_expected": 0,
+    "only_actual": 0,
+    "differences": 0,
+    "equal": true,
+    "examples": []
+  },
+  "stream_vs_batch_all": {
+    "expected_windows": 40,
+    "actual_windows": 34,
+    "matched": 30,
+    "mismatched": 4,
+    "only_expected": 6,
+    "only_actual": 0,
+    "differences": 10,
+    "equal": false,
+    "examples": [
+      {
+        "key": [
+          "42",
+          1767269400000
+        ],
+        "expected": 4,
+        "actual": 3
+      },
+      {
+        "key": [
+          "42",
+          1767269460000
+        ],
+        "expected": 3,
+        "actual": 2
+      },
+      {
+        "key": [
+          "42",
+          1767269520000
+        ],
+        "expected": 3,
+        "actual": 2
+      },
+      {
+        "key": [
+          "42",
+          1767269580000
+        ],
+        "expected": 2,
+        "actual": 1
+      },
+      {
+        "key": [
+          "42",
+          1767269640000
+        ],
+        "expected": 1
+      }
+    ]
+  }
+}
